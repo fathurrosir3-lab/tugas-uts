@@ -1,18 +1,10 @@
-const router = require("express").Router();
+const router = require('express').Router();
+const ctrl = require('../controllers/userController');
 
-
-const {
-  getAllUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser,
-} = require('../controllers/userController');
-
-router.get('/', getAllUsers); 
-router.get('/:id', getUserById);
-router.post('/', createUser); 
-router.patch('/:id', updateUser); 
-router.delete('/:id', deleteUser); 
+router.get('/', ctrl.getAllUsers);
+router.get('/:id', ctrl.getUserById);
+router.post('/', ctrl.createUser);
+router.patch('/:id', ctrl.updateUser);
+router.delete('/:id', ctrl.deleteUser);
 
 module.exports = router;

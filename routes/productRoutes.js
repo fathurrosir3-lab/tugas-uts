@@ -1,20 +1,10 @@
-// routes/productRoutes.js
+const router = require('express').Router();
+const ctrl = require('../controllers/productController');
 
-const router = require("express").Router();
-
-
-const {
-  createProduct,
-  getAllProducts,
-  getProductById,
-  updateProduct,
-  deleteProduct,
-} = require('../controllers/productController');
-
-router.post('/', createProduct); 
-router.get('/', getAllProducts); 
-router.get('/:id', getProductById); 
-router.patch('/:id', updateProduct); 
-router.delete('/:id', deleteProduct); 
+router.get('/', ctrl.listProducts);
+router.get('/:id', ctrl.getProduct);
+router.post('/', ctrl.createProduct);
+router.patch('/:id', ctrl.updateProduct);
+router.delete('/:id', ctrl.deleteProduct);
 
 module.exports = router;

@@ -1,0 +1,231 @@
+1. userController.js
+
+let users = [
+  { id: 1, email: 'shohibulburok@gmail.com', username: 'sohib' },
+  { id: 2, email: 'ikbal@gmail.com', username: 'ikbal' }
+];
+
+exports.getAllUsers = (req, res) => res.json(users);
+
+exports.getUserById = (req, res) => {
+  const id = Number(req.params.id);
+  const u = users.find(x => x.id === id);
+  if (!u) return res.status(404).json({ message: 'User not found' });
+  res.json(u);
+};
+
+exports.createUser = (req, res) => {
+  const id = users.at(-1)?.id + 1 || 1;
+  const { email, username } = req.body;
+  const u = { id, email, username };
+  users.push(u);
+  res.status(201).json(u);
+};
+
+exports.updateUser = (req, res) => {
+  const id = Number(req.params.id);
+  const i = users.findIndex(x => x.id === id);
+  if (i === -1) return res.status(404).json({ message: 'User not found' });
+  users[i] = { ...users[i], ...req.body };
+  res.json(users[i]);
+};
+
+exports.deleteUser = (req, res) => {
+  const id = Number(req.params.id);
+  const i = users.findIndex(x => x.id === id);
+  if (i === -1) return res.status(404).json({ message: 'User not found' });
+  const [removed] = users.splice(i, 1);
+  res.json(removed);
+};
+
+
+
+
+
+
+2. productController
+
+let products = [
+  { id: 1, name: 'Keyboard', price: 300000 },
+  { id: 2, name: 'Mouse', price: 150000 }
+];
+
+exports.listProducts = (req, res) => res.json(products);
+
+exports.getProduct = (req, res) => {
+  const p = products.find(x => x.id === Number(req.params.id));
+  if (!p) return res.status(404).json({ message: 'Product not found' });
+  res.json(p);
+};
+
+exports.createProduct = (req, res) => {
+  const id = products.at(-1)?.id + 1 || 1;
+  const p = { id, ...req.body };
+  products.push(p);
+  res.status(201).json(p);
+};
+
+exports.updateProduct = (req, res) => {
+  const i = products.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Product not found' });
+  products[i] = { ...products[i], ...req.body };
+  res.json(products[i]);
+};
+
+exports.deleteProduct = (req, res) => {
+  const i = products.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Product not found' });
+  const [removed] = products.splice(i, 1);
+  res.json(removed);
+};
+
+
+
+
+
+
+3. orderController.js
+
+let orders = [
+  { id: 1, userId: 1, status: 'PAID', total: 450000 }
+];
+
+exports.listOrders = (req, res) => res.json(orders);
+
+exports.getOrder = (req, res) => {
+  const o = orders.find(x => x.id === Number(req.params.id));
+  if (!o) return res.status(404).json({ message: 'Order not found' });
+  res.json(o);
+};
+
+exports.createOrder = (req, res) => {
+  const id = orders.at(-1)?.id + 1 || 1;
+  const o = { id, ...req.body };
+  orders.push(o);
+  res.status(201).json(o);
+};
+
+exports.updateOrder = (req, res) => {
+  const i = orders.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Order not found' });
+  orders[i] = { ...orders[i], ...req.body };
+  res.json(orders[i]);
+};
+
+exports.deleteOrder = (req, res) => {
+  const i = orders.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Order not found' });
+  const [removed] = orders.splice(i, 1);
+  res.json(removed);
+};
+
+
+
+
+
+
+
+4. voucherController.js
+
+let vouchers = [
+  { id: 1, code: 'DISC10', percent: 10 }
+];
+
+exports.listVouchers = (req, res) => res.json(vouchers);
+exports.getVoucher = (req, res) => {
+  const v = vouchers.find(x => x.id === Number(req.params.id));
+  if (!v) return res.status(404).json({ message: 'Voucher not found' });
+  res.json(v);
+};
+exports.createVoucher = (req, res) => {
+  const id = vouchers.at(-1)?.id + 1 || 1;
+  const v = { id, ...req.body };
+  vouchers.push(v);
+  res.status(201).json(v);
+};
+exports.updateVoucher = (req, res) => {
+  const i = vouchers.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Voucher not found' });
+  vouchers[i] = { ...vouchers[i], ...req.body };
+  res.json(vouchers[i]);
+};
+exports.deleteVoucher = (req, res) => {
+  const i = vouchers.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Voucher not found' });
+  const [removed] = vouchers.splice(i, 1);
+  res.json(removed);
+};
+
+
+
+
+
+
+5. ratingController.js
+
+let ratings = [
+  { id: 1, productId: 1, score: 5, comment: 'mantap' }
+];
+
+exports.listRatings = (req, res) => res.json(ratings);
+exports.getRating = (req, res) => {
+  const r = ratings.find(x => x.id === Number(req.params.id));
+  if (!r) return res.status(404).json({ message: 'Rating not found' });
+  res.json(r);
+};
+exports.createRating = (req, res) => {
+  const id = ratings.at(-1)?.id + 1 || 1;
+  const r = { id, ...req.body };
+  ratings.push(r);
+  res.status(201).json(r);
+};
+exports.updateRating = (req, res) => {
+  const i = ratings.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Rating not found' });
+  ratings[i] = { ...ratings[i], ...req.body };
+  res.json(ratings[i]);
+};
+exports.deleteRating = (req, res) => {
+  const i = ratings.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Rating not found' });
+  const [removed] = ratings.splice(i, 1);
+  res.json(removed);
+};
+
+
+
+
+
+
+
+
+6. buyerController.js
+
+let buyers = [
+  { id: 1, name: 'Buyer One', phone: '0812222093883' }
+];
+
+exports.listBuyers = (req, res) => res.json(buyers);
+exports.getBuyer = (req, res) => {
+  const b = buyers.find(x => x.id === Number(req.params.id));
+  if (!b) return res.status(404).json({ message: 'Buyer not found' });
+  res.json(b);
+};
+exports.createBuyer = (req, res) => {
+  const id = buyers.at(-1)?.id + 1 || 1;
+  const b = { id, ...req.body };
+  buyers.push(b);
+  res.status(201).json(b);
+};
+exports.updateBuyer = (req, res) => {
+  const i = buyers.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Buyer not found' });
+  buyers[i] = { ...buyers[i], ...req.body };
+  res.json(buyers[i]);
+};
+exports.deleteBuyer = (req, res) => {
+  const i = buyers.findIndex(x => x.id === Number(req.params.id));
+  if (i === -1) return res.status(404).json({ message: 'Buyer not found' });
+  const [removed] = buyers.splice(i, 1);
+  res.json(removed);
+};

@@ -1,19 +1,10 @@
-// routes/buyerRoutes.js
+const router = require('express').Router();
+const ctrl = require('../controllers/buyerController');
 
-const router = require("express").Router();
-
-
-const {
-  registerBuyer,
-  getBuyerProfile,
-  updateBuyerProfile,
-  getAllBuyers
-} = require('../controllers/buyerController.js');
-
-router.post('/register', registerBuyer);
-
-router.get('/profile/:id', getBuyerProfile);
-router.get('/', getAllBuyers);
-router.put('/profile/:id', updateBuyerProfile);
+router.get('/', ctrl.listBuyers);
+router.get('/:id', ctrl.getBuyer);
+router.post('/', ctrl.createBuyer);
+router.patch('/:id', ctrl.updateBuyer);
+router.delete('/:id', ctrl.deleteBuyer);
 
 module.exports = router;

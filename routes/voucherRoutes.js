@@ -1,18 +1,10 @@
-// routes/voucherRoutes.js
+const router = require('express').Router();
+const ctrl = require('../controllers/voucherController');
 
-const router = require("express").Router();
-
-
-const {
-  createVoucher,
-  getAllVouchers,
-  validateVoucher,
-} = require('../controllers/voucherController');
-
-router.post('/validate', validateVoucher);
-
-router.post('/', createVoucher);
-router.get('/', getAllVouchers);
-
+router.get('/', ctrl.listVouchers);
+router.get('/:id', ctrl.getVoucher);
+router.post('/', ctrl.createVoucher);
+router.patch('/:id', ctrl.updateVoucher);
+router.delete('/:id', ctrl.deleteVoucher);
 
 module.exports = router;

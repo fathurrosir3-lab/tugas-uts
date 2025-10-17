@@ -1,17 +1,10 @@
-// routes/orderRoutes.js
-const router = require("express").Router();
+const router = require('express').Router();
+const ctrl = require('../controllers/orderController');
 
-
-const {
-  createOrder,
-  getOrdersByBuyer,
-  getOrderDetailById,
-  getAllOrders
-} = require('../controllers/orderController');
-
-router.post('/', createOrder);
-router.get('/', getAllOrders);
-router.get('/buyer/:buyerId', getOrdersByBuyer);
-router.get('/:orderId', getOrderDetailById);
+router.get('/', ctrl.listOrders);
+router.get('/:id', ctrl.getOrder);
+router.post('/', ctrl.createOrder);
+router.patch('/:id', ctrl.updateOrder);
+router.delete('/:id', ctrl.deleteOrder);
 
 module.exports = router;
